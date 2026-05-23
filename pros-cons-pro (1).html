@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pros & Cons Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --pro:#059669;--pro-bg:#ecfdf5;--pro-light:#d1fae5;--pro-dark:#064e3b;
+  --con:#e11d48;--con-bg:#fff1f2;--con-light:#fecdd3;--con-dark:#881337;
+  --ink:#0f0f0f;--ink2:#3f3f46;--ink3:#71717a;--ink4:#a1a1aa;
+  --surface:#ffffff;--surface2:#fafaf9;--surface3:#f4f4f5;
+  --border:#e4e4e7;--border2:#d4d4d8;
+  --accent:#7c3aed;--accent-bg:#f5f3ff;
+  --r:10px;--r2:16px;--r3:24px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.12);
+  --font-d:'DM Serif Display',serif;
+  --font-s:'DM Sans','Noto Sans Thai',sans-serif;
+  --transition:.18s cubic-bezier(.4,0,.2,1);
+}
+[data-theme=dark]{
+  --ink:#f4f4f5;--ink2:#d4d4d8;--ink3:#a1a1aa;--ink4:#71717a;
+  --surface:#18181b;--surface2:#27272a;--surface3:#3f3f46;
+  --border:#3f3f46;--border2:#52525b;
+  --pro-bg:#022c22;--pro-light:#064e3b;
+  --con-bg:#1f0010;--con-light:#4c0519;
+  --accent-bg:#2e1065;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-s);background:var(--surface2);color:var(--ink);min-height:100vh;transition:background var(--transition),color var(--transition)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* NAV */
+.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.5rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;backdrop-filter:blur(12px)}
+.nav-brand{font-family:var(--font-d);font-size:20px;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
+.nav-brand em{font-style:italic;color:var(--accent)}
+.nav-r{display:flex;align-items:center;gap:6px}
+.icon-btn{width:36px;height:36px;border-radius:var(--r);border:1px solid var(--border);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink3);transition:all var(--transition)}
+.icon-btn:hover{background:var(--surface3);color:var(--ink);border-color:var(--border2)}
+.icon-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill-btn{height:34px;padding:0 14px;border-radius:20px;border:1px solid var(--border);background:none;cursor:pointer;font-family:var(--font-s);font-size:13px;font-weight:500;color:var(--ink3);display:flex;align-items:center;gap:5px;transition:all var(--transition)}
+.pill-btn:hover{background:var(--surface3);color:var(--ink);border-color:var(--border2)}
+.pill-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scenario-tabs{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-bottom:2px}
+.scenario-tab{height:30px;padding:0 12px;border-radius:20px;border:1px solid var(--border);background:none;cursor:pointer;font-family:var(--font-s);font-size:12px;font-weight:500;color:var(--ink3);white-space:nowrap;transition:all var(--transition)}
+.scenario-tab.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.scenario-tab:hover:not(.active){background:var(--surface3)}
+.add-scenario-btn{width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--border2);background:none;cursor:pointer;color:var(--ink4);font-size:18px;display:flex;align-items:center;justify-content:center;transition:all var(--transition);flex-shrink:0}
+.add-scenario-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+/* MAIN */
+main{max-width:960px;margin:0 auto;padding:1.5rem}
+
+/* TOPIC */
+.topic-row{margin-bottom:1.25rem;display:flex;flex-direction:column;gap:4px}
+.topic-lbl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4)}
+.topic-field{font-family:var(--font-d);font-size:26px;border:none;background:transparent;color:var(--ink);outline:none;width:100%;border-bottom:2px solid var(--border);padding-bottom:8px;transition:border-color var(--transition)}
+.topic-field:focus{border-color:var(--accent)}
+.topic-field::placeholder{color:var(--border2)}
+
+/* TEMPLATE BAR */
+.tmpl-bar{display:flex;gap:6px;margin-bottom:1.25rem;overflow-x:auto;padding-bottom:2px}
+.tmpl-chip{height:30px;padding:0 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-family:var(--font-s);font-size:12px;color:var(--ink3);white-space:nowrap;transition:all var(--transition);display:flex;align-items:center;gap:4px}
+.tmpl-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+/* ADD FORM */
+.add-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px;margin-bottom:1.25rem;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;box-shadow:var(--shadow)}
+.f-group{display:flex;flex-direction:column;gap:4px}
+.f-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4)}
+.f-input{padding:8px 11px;border:1px solid var(--border);border-radius:var(--r);font-family:var(--font-s);font-size:13px;color:var(--ink);background:var(--surface);outline:none;transition:border-color var(--transition)}
+.f-input:focus{border-color:var(--accent)}
+.f-input::placeholder{color:var(--ink4)}
+.f-text{min-width:200px;flex:2}
+.f-note{min-width:140px;flex:1.5}
+.f-num{width:64px;text-align:center}
+.f-sel{cursor:pointer}
+.cat-sel{width:130px}
+.conf-wrap{display:flex;align-items:center;gap:6px}
+.conf-slider{-webkit-appearance:none;appearance:none;width:80px;height:4px;border-radius:2px;background:var(--border2);outline:none;cursor:pointer}
+.conf-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer}
+.conf-val{font-size:12px;font-weight:600;color:var(--accent);width:32px}
+.add-btns{display:flex;gap:8px;margin-left:auto}
+.btn-pro{padding:9px 16px;border-radius:var(--r);border:1.5px solid var(--pro);background:var(--pro-bg);color:var(--pro-dark);font-size:13px;font-weight:600;font-family:var(--font-s);cursor:pointer;transition:all var(--transition);display:flex;align-items:center;gap:5px}
+.btn-pro:hover{background:var(--pro);color:#fff}
+.btn-con{padding:9px 16px;border-radius:var(--r);border:1.5px solid var(--con);background:var(--con-bg);color:var(--con-dark);font-size:13px;font-weight:600;font-family:var(--font-s);cursor:pointer;transition:all var(--transition);display:flex;align-items:center;gap:5px}
+.btn-con:hover{background:var(--con);color:#fff}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:6px;margin-bottom:1rem;overflow-x:auto;padding-bottom:2px;align-items:center}
+.filter-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);margin-right:2px;white-space:nowrap}
+.filter-chip{height:26px;padding:0 10px;border-radius:20px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:12px;color:var(--ink3);white-space:nowrap;transition:all var(--transition)}
+.filter-chip.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:600}
+.filter-chip:hover:not(.on){background:var(--surface3)}
+
+/* COLUMNS */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem}
+.col{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow)}
+.col-head{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.col-head-pro{background:var(--pro-bg)}
+.col-head-con{background:var(--con-bg)}
+.col-title{font-family:var(--font-d);font-size:16px;display:flex;align-items:center;gap:6px}
+.ct-pro{color:var(--pro-dark)}
+.ct-con{color:var(--con-dark)}
+.col-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.cb-pro{background:var(--pro);color:#fff}
+.cb-con{background:var(--con);color:#fff}
+.drop-zone{padding:8px;min-height:200px;transition:background var(--transition)}
+.drop-zone.over{background:var(--surface3)}
+.empty-hint{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:160px;gap:8px;border:1.5px dashed var(--border2);border-radius:var(--r);color:var(--ink4);font-size:12px;text-align:center;padding:20px}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin-bottom:6px;cursor:grab;transition:box-shadow var(--transition),opacity var(--transition),transform var(--transition)}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.card:active{cursor:grabbing}
+.card.dragging{opacity:.35;transform:scale(.97)}
+.card-row1{display:flex;align-items:flex-start;gap:6px}
+.drag-grip{color:var(--border2);font-size:14px;margin-top:2px;cursor:grab;user-select:none;line-height:1}
+.card-text{flex:1;font-size:13px;font-weight:500;line-height:1.45;color:var(--ink)}
+.card-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.card-note{font-size:11px;color:var(--ink3);flex:1;min-width:80px}
+.cat-pill{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;border:1px solid var(--border)}
+.w-pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.wp-pro{background:var(--pro-bg);color:var(--pro);border:1px solid var(--pro-light)}
+.wp-con{background:var(--con-bg);color:var(--con);border:1px solid var(--con-light)}
+.conf-pill{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;background:var(--accent-bg);color:var(--accent);border:1px solid #ddd6fe}
+.del-btn{background:none;border:none;cursor:pointer;color:var(--border2);font-size:17px;line-height:1;padding:0 2px;margin-left:auto;transition:color var(--transition)}
+.del-btn:hover{color:var(--con)}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--surface3);padding:3px;border-radius:var(--r);margin-bottom:1.25rem;width:fit-content}
+.tab{padding:7px 16px;border-radius:8px;border:none;background:none;cursor:pointer;font-family:var(--font-s);font-size:13px;font-weight:500;color:var(--ink3);transition:all var(--transition)}
+.tab.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+
+/* SCORE */
+.score-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:18px 20px;box-shadow:var(--shadow)}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.score-card{padding:12px;border-radius:var(--r);border:1px solid var(--border)}
+.sc-pro{border-left:3px solid var(--pro)}
+.sc-con{border-left:3px solid var(--con)}
+.sc-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.sc-lbl-pro{color:var(--pro)}
+.sc-lbl-con{color:var(--con)}
+.sc-num{font-family:var(--font-d);font-size:32px;line-height:1}
+.sc-sub{font-size:11px;color:var(--ink4);margin-top:3px}
+.bar-row{margin-bottom:12px}
+.bar-lbls{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:4px}
+.bar-track{height:10px;background:var(--surface3);border-radius:20px;overflow:hidden;display:flex}
+.bar-p{height:100%;background:var(--pro);transition:width .5s cubic-bezier(.4,0,.2,1)}
+.bar-c{height:100%;background:var(--con);transition:width .5s cubic-bezier(.4,0,.2,1)}
+.verdict{text-align:center;padding:11px 16px;border-radius:var(--r);font-weight:600;font-size:14px}
+.vp{background:var(--pro-bg);color:var(--pro-dark);border:1px solid var(--pro-light)}
+.vc{background:var(--con-bg);color:var(--con-dark);border:1px solid var(--con-light)}
+.vt{background:var(--surface3);color:var(--ink3);border:1px solid var(--border)}
+
+/* CHARTS */
+.chart-section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem}
+.chart-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:16px;box-shadow:var(--shadow)}
+.chart-title{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);margin-bottom:12px}
+canvas{display:block;width:100%!important}
+
+/* MATRIX */
+.matrix-wrap{position:relative;height:220px;background:var(--surface3);border-radius:var(--r);overflow:hidden;margin-top:4px}
+.matrix-axis-x{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink4)}
+.matrix-axis-y{position:absolute;left:8px;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:10px;color:var(--ink4)}
+.matrix-dot{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;transition:transform var(--transition)}
+.matrix-dot:hover{transform:translate(-50%,-50%) scale(1.6)}
+.matrix-dot-label{position:absolute;font-size:9px;white-space:nowrap;pointer-events:none;color:var(--ink2);transform:translateX(-50%)}
+
+/* HISTORY CHART */
+.history-wrap{height:120px;margin-top:4px;position:relative}
+
+/* UNDO */
+.undo-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);border-radius:var(--r);padding:10px 18px;font-size:13px;display:flex;align-items:center;gap:12px;z-index:500;box-shadow:var(--shadow-lg);animation:toastIn .2s ease}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.undo-toast-btn{background:none;border:1px solid rgba(255,255,255,.3);border-radius:6px;color:inherit;cursor:pointer;font-family:var(--font-s);font-size:12px;padding:3px 10px;transition:background var(--transition)}
+.undo-toast-btn:hover{background:rgba(255,255,255,.15)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal{background:var(--surface);border-radius:var(--r2);border:1px solid var(--border);padding:22px;width:100%;max-width:500px;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-title{font-family:var(--font-d);font-size:20px;margin-bottom:14px}
+.modal-pre{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px;font-size:12px;line-height:1.8;white-space:pre-wrap;font-family:monospace;color:var(--ink);max-height:260px;overflow-y:auto;margin-bottom:12px}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn-solid{padding:8px 16px;border-radius:var(--r);border:none;background:var(--ink);color:var(--surface);font-size:13px;font-weight:600;font-family:var(--font-s);cursor:pointer;transition:opacity var(--transition)}
+.btn-solid:hover{opacity:.8}
+.btn-outline{padding:8px 16px;border-radius:var(--r);border:1px solid var(--border);background:none;font-size:13px;font-family:var(--font-s);cursor:pointer;color:var(--ink3);transition:all var(--transition)}
+.btn-outline:hover{background:var(--surface3)}
+.file-input{display:none}
+
+@media(max-width:640px){
+  .cols,.chart-section,.score-grid{grid-template-columns:1fr}
+  .add-form{flex-direction:column}
+  .f-text,.f-note{min-width:100%}
+  .add-btns{width:100%}
+  .btn-pro,.btn-con{flex:1;justify-content:center}
+  main{padding:1rem}
+  .nav{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div style="display:flex;align-items:center;gap:14px;overflow:hidden">
+    <div class="nav-brand">Pros &amp; <em>Cons</em> Pro</div>
+    <div class="scenario-tabs" id="scenarioTabs"></div>
+    <button class="add-scenario-btn" onclick="addScenario()" title="เพิ่ม scenario">+</button>
+  </div>
+  <div class="nav-r">
+    <button class="pill-btn" onclick="showExport()">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export
+    </button>
+    <label class="pill-btn" style="cursor:pointer" title="Import JSON">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Import
+      <input type="file" accept=".json" class="file-input" id="importFile" onchange="importJSON(event)"/>
+    </label>
+    <button class="icon-btn" onclick="toggleDark()" title="Dark mode" id="darkBtn">
+      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn" onclick="clearBoard()" title="ล้าง board">
+      <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- TOPIC -->
+  <div class="topic-row">
+    <div class="topic-lbl">หัวข้อที่กำลังตัดสินใจ</div>
+    <input class="topic-field" id="topicInput" placeholder="เช่น ควรเปิดธุรกิจใหม่ไหม?" oninput="saveState()"/>
+  </div>
+
+  <!-- TEMPLATES -->
+  <div class="tmpl-bar" id="tmplBar"></div>
+
+  <!-- ADD FORM -->
+  <div class="add-form">
+    <div class="f-group" style="flex:2;min-width:180px">
+      <div class="f-lbl">ไอเดีย</div>
+      <input class="f-input f-text" id="fText" placeholder="พิมพ์ไอเดีย..." onkeydown="if(event.key==='Enter')addCard('pro')"/>
+    </div>
+    <div class="f-group" style="flex:1.5;min-width:120px">
+      <div class="f-lbl">หมายเหตุ</div>
+      <input class="f-input f-note" id="fNote" placeholder="รายละเอียด..."/>
+    </div>
+    <div class="f-group">
+      <div class="f-lbl">Category</div>
+      <select class="f-input f-sel cat-sel" id="fCat">
+        <option value="">— ทั้งหมด —</option>
+        <option value="💰 เงิน">💰 เงิน</option>
+        <option value="⏰ เวลา">⏰ เวลา</option>
+        <option value="😊 ความสุข">😊 ความสุข</option>
+        <option value="🎯 เป้าหมาย">🎯 เป้าหมาย</option>
+        <option value="⚠️ ความเสี่ยง">⚠️ ความเสี่ยง</option>
+        <option value="👥 คน">👥 คน</option>
+        <option value="🔧 ทักษะ">🔧 ทักษะ</option>
+      </select>
+    </div>
+    <div class="f-group">
+      <div class="f-lbl">น้ำหนัก (1–10)</div>
+      <input class="f-input f-num" id="fWeight" type="number" min="1" max="10" value="3"/>
+    </div>
+    <div class="f-group">
+      <div class="f-lbl">มั่นใจ <span id="confLbl">70%</span></div>
+      <div class="conf-wrap">
+        <input class="conf-slider" id="fConf" type="range" min="10" max="100" step="10" value="70" oninput="document.getElementById('confLbl').textContent=this.value+'%'"/>
+      </div>
+    </div>
+    <div class="add-btns">
+      <button class="btn-pro" onclick="addCard('pro')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+        + Pros
+      </button>
+      <button class="btn-con" onclick="addCard('con')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
+        + Cons
+      </button>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar" id="filterBar">
+    <span class="filter-lbl">Filter:</span>
+  </div>
+
+  <!-- COLUMNS -->
+  <div class="cols">
+    <div class="col">
+      <div class="col-head col-head-pro">
+        <span class="col-title ct-pro">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          Pros
+        </span>
+        <span class="col-badge cb-pro" id="badge-pro">0 pts</span>
+      </div>
+      <div class="drop-zone" id="zone-pro" ondragover="onOver(event,'pro')" ondragleave="onLeave('pro')" ondrop="onDrop(event,'pro')">
+        <div class="empty-hint" id="hint-pro">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="opacity:.3"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/></svg>
+          <span>ลาก card มาวาง<br/>หรือกด + Pros</span>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col-head col-head-con">
+        <span class="col-title ct-con">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
+          Cons
+        </span>
+        <span class="col-badge cb-con" id="badge-con">0 pts</span>
+      </div>
+      <div class="drop-zone" id="zone-con" ondragover="onOver(event,'con')" ondragleave="onLeave('con')" ondrop="onDrop(event,'con')">
+        <div class="empty-hint" id="hint-con">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="opacity:.3"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/></svg>
+          <span>ลาก card มาวาง<br/>หรือกด + Cons</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('score',this)">สรุปคะแนน</button>
+    <button class="tab" onclick="switchTab('charts',this)">Charts</button>
+    <button class="tab" onclick="switchTab('matrix',this)">Impact Matrix</button>
+  </div>
+
+  <!-- SCORE TAB -->
+  <div id="tab-score">
+    <div class="score-box">
+      <div class="score-grid">
+        <div class="score-card sc-pro">
+          <div class="sc-lbl sc-lbl-pro">Pros Score</div>
+          <div class="sc-num" id="num-pro">0</div>
+          <div class="sc-sub" id="sub-pro">0 รายการ · weighted avg conf 0%</div>
+        </div>
+        <div class="score-card sc-con">
+          <div class="sc-lbl sc-lbl-con">Cons Score</div>
+          <div class="sc-num" id="num-con">0</div>
+          <div class="sc-sub" id="sub-con">0 รายการ · weighted avg conf 0%</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbls">
+          <span style="color:var(--pro)" id="pct-pro">Pros 0%</span>
+          <span style="color:var(--con)" id="pct-con">0% Cons</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-p" id="bar-pro" style="width:0%"></div>
+          <div class="bar-c" id="bar-con" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="verdict vt" id="verdict">เพิ่มไอเดียเพื่อดูผลสรุป</div>
+    </div>
+  </div>
+
+  <!-- CHARTS TAB -->
+  <div id="tab-charts" style="display:none">
+    <div class="chart-section">
+      <div class="chart-box">
+        <div class="chart-title">Radar — คะแนนแยก Category</div>
+        <canvas id="radarChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Score History</div>
+        <div class="history-wrap"><canvas id="historyChart" height="120"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATRIX TAB -->
+  <div id="tab-matrix" style="display:none">
+    <div class="chart-box" style="margin-bottom:1.25rem">
+      <div class="chart-title">Impact vs Confidence Matrix</div>
+      <div class="matrix-wrap" id="matrixWrap">
+        <div class="matrix-axis-x">← ต่ำ &nbsp; Confidence &nbsp; สูง →</div>
+        <div class="matrix-axis-y">Impact</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- UNDO TOAST -->
+<div class="undo-toast" id="undoToast" style="display:none">
+  <span id="undoMsg">ลบ card แล้ว</span>
+  <button class="undo-toast-btn" onclick="undoDelete()">↩ Undo</button>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="overlay" id="exportModal" style="display:none" onclick="if(event.target===this)closeModal('exportModal')">
+  <div class="modal">
+    <div class="modal-title">Export สรุป</div>
+    <div class="modal-pre" id="exportPre"></div>
+    <div class="modal-btns">
+      <button class="btn-outline" onclick="closeModal('exportModal')">ปิด</button>
+      <button class="btn-outline" onclick="downloadJSON()">⬇ JSON</button>
+      <button class="btn-solid" onclick="copyExport()">คัดลอก Text</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── STATE ────────────────────────────────────────────────────────
+const CATS=['💰 เงิน','⏰ เวลา','😊 ความสุข','🎯 เป้าหมาย','⚠️ ความเสี่ยง','👥 คน','🔧 ทักษะ'];
+const CAT_COLORS={'💰 เงิน':'#f59e0b','⏰ เวลา':'#3b82f6','😊 ความสุข':'#ec4899','🎯 เป้าหมาย':'#8b5cf6','⚠️ ความเสี่ยง':'#ef4444','👥 คน':'#14b8a6','🔧 ทักษะ':'#f97316'};
+
+const TEMPLATES=[
+  {emoji:'💼',label:'เลือกงาน',topic:'ควรรับงานใหม่ไหม?',
+   pro:[{text:'เงินเดือนสูงขึ้น',cat:'💰 เงิน',w:4,c:90},{text:'โอกาสเติบโต',cat:'🎯 เป้าหมาย',w:3,c:70}],
+   con:[{text:'ต้องย้ายบ้าน',cat:'👥 คน',w:3,c:80},{text:'งานหนักขึ้น',cat:'⏰ เวลา',w:3,c:70}]},
+  {emoji:'🚀',label:'เปิดธุรกิจ',topic:'ควรเปิดธุรกิจใหม่ไหม?',
+   pro:[{text:'เป็นเจ้าของตัวเอง',cat:'😊 ความสุข',w:5,c:80},{text:'รายได้ไม่จำกัด',cat:'💰 เงิน',w:4,c:60}],
+   con:[{text:'ความเสี่ยงสูง',cat:'⚠️ ความเสี่ยง',w:4,c:90},{text:'ใช้เงินทุนมาก',cat:'💰 เงิน',w:4,c:80}]},
+  {emoji:'🛍️',label:'ตัดสินใจซื้อ',topic:'ควรซื้อสินค้าชิ้นนี้ไหม?',
+   pro:[{text:'คุ้มค่าในระยะยาว',cat:'💰 เงิน',w:3,c:70},{text:'ทำให้ชีวิตง่ายขึ้น',cat:'😊 ความสุข',w:3,c:80}],
+   con:[{text:'ราคาแพง',cat:'💰 เงิน',w:3,c:100},{text:'ไม่แน่ใจจะใช้จริง',cat:'🎯 เป้าหมาย',w:2,c:60}]},
+  {emoji:'🎓',label:'เรียนต่อ',topic:'ควรเรียนต่อปริญญาโทไหม?',
+   pro:[{text:'เพิ่มโอกาสหางาน',cat:'🎯 เป้าหมาย',w:4,c:75},{text:'พัฒนาทักษะ',cat:'🔧 ทักษะ',w:4,c:90}],
+   con:[{text:'ใช้เวลา 2 ปี',cat:'⏰ เวลา',w:4,c:100},{text:'ค่าเรียนสูง',cat:'💰 เงิน',w:3,c:100}]},
+];
+
+let scenarios=[{id:1,name:'Scenario 1',topic:'',cards:{pro:[],con:[]}}];
+let activeScenario=0;
+let filterCat=null;
+let idCounter=0;
+let lastDeleted=null;
+let undoTimer=null;
+let scoreHistory=[];
+let dragId=null,dragFrom=null,dragOverIdx=null;
+let radarInstance=null,historyInstance=null;
+let darkMode=false;
+
+function sc(){return scenarios[activeScenario]}
+
+// ─── INIT ──────────────────────────────────────────────────────────
+window.onload=()=>{
+  loadState();
+  renderScenarioTabs();
+  renderTemplates();
+  renderAll();
+};
+
+// ─── SCENARIO ──────────────────────────────────────────────────────
+function addScenario(){
+  const n=scenarios.length+1;
+  scenarios.push({id:Date.now(),name:'Scenario '+n,topic:'',cards:{pro:[],con:[]}});
+  activeScenario=scenarios.length-1;
+  scoreHistory=[];
+  renderScenarioTabs();
+  renderAll();
+}
+function switchScenario(i){
+  activeScenario=i;
+  scoreHistory=[];
+  renderScenarioTabs();
+  renderAll();
+}
+function renderScenarioTabs(){
+  const el=document.getElementById('scenarioTabs');
+  el.innerHTML='';
+  scenarios.forEach((s,i)=>{
+    const btn=document.createElement('button');
+    btn.className='scenario-tab'+(i===activeScenario?' active':'');
+    btn.textContent=s.name;
+    btn.onclick=()=>switchScenario(i);
+    btn.ondblclick=()=>{
+      const name=prompt('ชื่อ Scenario:',s.name);
+      if(name){s.name=name;renderScenarioTabs();}
+    };
+    el.appendChild(btn);
+  });
+}
+
+// ─── TEMPLATES ────────────────────────────────────────────────────
+function renderTemplates(){
+  const bar=document.getElementById('tmplBar');
+  bar.innerHTML='<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;align-self:center">Quick:</span>';
+  TEMPLATES.forEach(t=>{
+    const btn=document.createElement('button');
+    btn.className='tmpl-chip';
+    btn.textContent=t.emoji+' '+t.label;
+    btn.onclick=()=>loadTemplate(t);
+    bar.appendChild(btn);
+  });
+}
+function loadTemplate(t){
+  if(sc().cards.pro.length+sc().cards.con.length>0&&!confirm('ล้าง board นี้และโหลด template?'))return;
+  sc().topic=t.topic;
+  document.getElementById('topicInput').value=t.topic;
+  sc().cards={pro:[],con:[]};
+  [...t.pro,...t.con.map(c=>({...c,_side:'con'}))].forEach((c,i)=>{
+    const side=c._side||'pro';
+    sc().cards[side].push({id:'t'+(++idCounter),text:c.text,note:'',cat:c.cat,weight:c.w,conf:c.c});
+  });
+  scoreHistory=[];
+  renderAll();
+}
+
+// ─── CARD CRUD ────────────────────────────────────────────────────
+function addCard(side){
+  const text=document.getElementById('fText').value.trim();
+  if(!text)return;
+  const card={
+    id:'c'+(++idCounter),
+    text,
+    note:document.getElementById('fNote').value.trim(),
+    cat:document.getElementById('fCat').value,
+    weight:Math.max(1,Math.min(10,parseInt(document.getElementById('fWeight').value)||3)),
+    conf:parseInt(document.getElementById('fConf').value)||70
+  };
+  sc().cards[side].push(card);
+  document.getElementById('fText').value='';
+  document.getElementById('fNote').value='';
+  pushHistory();
+  renderAll();
+}
+
+function delCard(id,side){
+  const card=sc().cards[side].find(c=>c.id===id);
+  lastDeleted={card,side,scenarioIdx:activeScenario};
+  sc().cards[side]=sc().cards[side].filter(c=>c.id!==id);
+  pushHistory();
+  renderAll();
+  showUndo('ลบ "'+card.text.slice(0,20)+'"');
+}
+
+function undoDelete(){
+  if(!lastDeleted)return;
+  const s=scenarios[lastDeleted.scenarioIdx];
+  s.cards[lastDeleted.side].push(lastDeleted.card);
+  lastDeleted=null;
+  hideUndo();
+  renderAll();
+}
+
+function clearBoard(){
+  if(!confirm('ล้างทุก card ใน Scenario นี้?'))return;
+  sc().cards={pro:[],con:[]};
+  scoreHistory=[];
+  renderAll();
+}
+
+// ─── SCORE HISTORY ────────────────────────────────────────────────
+function pushHistory(){
+  const ps=effectiveScore('pro'),cs=effectiveScore('con');
+  scoreHistory.push({ps,cs,t:Date.now()});
+  if(scoreHistory.length>30)scoreHistory.shift();
+}
+
+function effectiveScore(side){
+  return sc().cards[side].reduce((a,c)=>a+c.weight*(c.conf/100),0);
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────
+function renderAll(){
+  renderTopic();
+  renderFilterBar();
+  renderColumns();
+  renderScore();
+  renderCharts();
+  renderMatrix();
+  saveState();
+}
+
+function renderTopic(){
+  const el=document.getElementById('topicInput');
+  if(document.activeElement!==el) el.value=sc().topic||'';
+}
+
+document.getElementById('topicInput').addEventListener('input',function(){
+  sc().topic=this.value;saveState();
+});
+
+function getFiltered(side){
+  if(!filterCat)return sc().cards[side];
+  return sc().cards[side].filter(c=>c.cat===filterCat);
+}
+
+function renderFilterBar(){
+  const bar=document.getElementById('filterBar');
+  // collect all cats in use
+  const used=new Set();
+  [...sc().cards.pro,...sc().cards.con].forEach(c=>{if(c.cat)used.add(c.cat)});
+  bar.innerHTML='<span class="filter-lbl">Filter:</span>';
+  const allChip=document.createElement('button');
+  allChip.className='filter-chip'+(filterCat===null?' on':'');
+  allChip.textContent='ทั้งหมด';
+  allChip.onclick=()=>{filterCat=null;renderAll()};
+  bar.appendChild(allChip);
+  used.forEach(cat=>{
+    const chip=document.createElement('button');
+    chip.className='filter-chip'+(filterCat===cat?' on':'');
+    chip.textContent=cat;
+    chip.onclick=()=>{filterCat=(filterCat===cat?null:cat);renderAll()};
+    bar.appendChild(chip);
+  });
+}
+
+function renderColumns(){
+  ['pro','con'].forEach(side=>{
+    const zone=document.getElementById('zone-'+side);
+    const hint=document.getElementById('hint-'+side);
+    const filtered=getFiltered(side);
+    hint.style.display=filtered.length?'none':'flex';
+    [...zone.querySelectorAll('.card')].forEach(e=>e.remove());
+    filtered.forEach((c,idx)=>{
+      const div=document.createElement('div');
+      div.className='card';div.draggable=true;div.dataset.id=c.id;div.dataset.side=side;div.dataset.idx=idx;
+      const catColor=CAT_COLORS[c.cat]||'#a1a1aa';
+      const effScore=(c.weight*(c.conf/100)).toFixed(1);
+      div.innerHTML=`
+        <div class="card-row1">
+          <span class="drag-grip" aria-hidden="true">⠿</span>
+          <span class="card-text">${esc(c.text)}</span>
+        </div>
+        <div class="card-meta">
+          ${c.cat?`<span class="cat-pill" style="color:${catColor};border-color:${catColor}22;background:${catColor}11">${c.cat}</span>`:''}
+          ${c.note?`<span class="card-note">${esc(c.note)}</span>`:''}
+          <span class="w-pill wp-${side}">×${c.weight}</span>
+          <span class="conf-pill">${c.conf}% conf</span>
+          <span style="font-size:10px;color:var(--ink4);margin-left:auto">eff: ${effScore}</span>
+          <button class="del-btn" onclick="delCard('${c.id}','${side}')" aria-label="ลบ">×</button>
+        </div>`;
+      div.addEventListener('dragstart',e=>{dragId=c.id;dragFrom=side;div.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+      div.addEventListener('dragend',()=>div.classList.remove('dragging'));
+      zone.appendChild(div);
+    });
+    const score=getFiltered(side).reduce((a,c)=>a+c.weight,0);
+    const effS=getFiltered(side).reduce((a,c)=>a+c.weight*(c.conf/100),0);
+    document.getElementById('badge-'+side).textContent=`${score} pts (eff ${effS.toFixed(1)})`;
+  });
+}
+
+function onOver(e,side){e.preventDefault();document.getElementById('zone-'+side).classList.add('over');}
+function onLeave(side){document.getElementById('zone-'+side).classList.remove('over');}
+function onDrop(e,side){
+  e.preventDefault();
+  document.getElementById('zone-'+side).classList.remove('over');
+  if(!dragId)return;
+  if(dragFrom!==side){
+    const card=sc().cards[dragFrom].find(c=>c.id===dragId);
+    if(card){sc().cards[dragFrom]=sc().cards[dragFrom].filter(c=>c.id!==dragId);sc().cards[side].push(card);}
+    pushHistory();
+  }
+  dragId=null;dragFrom=null;
+  renderAll();
+}
+
+function renderScore(){
+  const ps=sc().cards.pro.reduce((a,c)=>a+c.weight,0);
+  const cs=sc().cards.con.reduce((a,c)=>a+c.weight,0);
+  const pe=effectiveScore('pro'),ce=effectiveScore('con');
+  const total=pe+ce||1;
+  const pp=Math.round(pe/total*100);
+
+  document.getElementById('bar-pro').style.width=pp+'%';
+  document.getElementById('bar-con').style.width=(100-pp)+'%';
+  document.getElementById('pct-pro').textContent='Pros '+pp+'%';
+  document.getElementById('pct-con').textContent=(100-pp)+'% Cons';
+  document.getElementById('num-pro').textContent=pe.toFixed(1);
+  document.getElementById('num-con').textContent=ce.toFixed(1);
+
+  const avgConfPro=sc().cards.pro.length?Math.round(sc().cards.pro.reduce((a,c)=>a+c.conf,0)/sc().cards.pro.length):0;
+  const avgConfCon=sc().cards.con.length?Math.round(sc().cards.con.reduce((a,c)=>a+c.conf,0)/sc().cards.con.length):0;
+  document.getElementById('sub-pro').textContent=`${sc().cards.pro.length} รายการ · avg conf ${avgConfPro}%`;
+  document.getElementById('sub-con').textContent=`${sc().cards.con.length} รายการ · avg conf ${avgConfCon}%`;
+
+  const v=document.getElementById('verdict');
+  if(pe===0&&ce===0){v.textContent='เพิ่มไอเดียเพื่อดูผลสรุป';v.className='verdict vt';}
+  else if(pe>ce){v.textContent=`✓ Pros ชนะ (${pe.toFixed(1)} vs ${ce.toFixed(1)}) — แนะนำให้ดำเนินการ`;v.className='verdict vp';}
+  else if(ce>pe){v.textContent=`✗ Cons ชนะ (${ce.toFixed(1)} vs ${pe.toFixed(1)}) — ควรพิจารณาใหม่`;v.className='verdict vc';}
+  else{v.textContent=`⚖ เสมอกัน (${pe.toFixed(1)}) — ต้องการข้อมูลเพิ่มเติม`;v.className='verdict vt';}
+}
+
+// ─── CHARTS ───────────────────────────────────────────────────────
+function switchTab(name,btn){
+  ['score','charts','matrix'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===name?'block':'none';
+  });
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(name==='charts')renderCharts(true);
+  if(name==='matrix')renderMatrix();
+}
+
+function renderCharts(force){
+  if(document.getElementById('tab-charts').style.display==='none'&&!force)return;
+  renderRadar();
+  renderHistory();
+}
+
+function renderRadar(){
+  const proData=CATS.map(cat=>sc().cards.pro.filter(c=>c.cat===cat).reduce((a,c)=>a+c.weight*(c.conf/100),0));
+  const conData=CATS.map(cat=>sc().cards.con.filter(c=>c.cat===cat).reduce((a,c)=>a+c.weight*(c.conf/100),0));
+  const labels=CATS.map(c=>c.split(' ')[1]||c);
+  const ctx=document.getElementById('radarChart');
+  if(radarInstance){radarInstance.destroy();radarInstance=null;}
+  radarInstance=drawRadar(ctx,labels,proData,conData);
+}
+
+function renderHistory(){
+  const ctx=document.getElementById('historyChart');
+  if(historyInstance){historyInstance.destroy();historyInstance=null;}
+  if(scoreHistory.length<2){ctx.parentElement.innerHTML='<canvas id="historyChart" height="120"></canvas><div style="text-align:center;color:var(--ink4);font-size:12px;padding:30px 0">เพิ่ม/ลบ card เพื่อดู history</div>';return;}
+  historyInstance=drawLine(document.getElementById('historyChart'),scoreHistory);
+}
+
+function drawRadar(canvas,labels,dataA,dataB){
+  const W=canvas.offsetWidth||280,H=220;
+  canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const cx=W/2,cy=H/2,r=Math.min(cx,cy)-30;
+  const n=labels.length;
+  const max=Math.max(...dataA,...dataB,1);
+  const dark=document.documentElement.dataset.theme==='dark';
+  const gridColor=dark?'#3f3f46':'#e4e4e7';
+  const textColor=dark?'#a1a1aa':'#71717a';
+  ctx.clearRect(0,0,W,H);
+  // grid
+  [.25,.5,.75,1].forEach(f=>{
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2-Math.PI/2;
+      const x=cx+Math.cos(a)*r*f,y=cy+Math.sin(a)*r*f;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();ctx.strokeStyle=gridColor;ctx.lineWidth=1;ctx.stroke();
+  });
+  // axes
+  for(let i=0;i<n;i++){
+    const a=i/n*Math.PI*2-Math.PI/2;
+    ctx.beginPath();ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+    ctx.strokeStyle=gridColor;ctx.lineWidth=1;ctx.stroke();
+    // label
+    const lx=cx+Math.cos(a)*(r+18),ly=cy+Math.sin(a)*(r+18);
+    ctx.font='11px DM Sans,sans-serif';ctx.fillStyle=textColor;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(labels[i],lx,ly);
+  }
+  // data
+  [[dataA,'#059669',.18],[dataB,'#e11d48',.18]].forEach(([d,color,alpha])=>{
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2-Math.PI/2;
+      const v=d[i]/max;
+      const x=cx+Math.cos(a)*r*v,y=cy+Math.sin(a)*r*v;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.fillStyle=color+'30';ctx.fill();
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
+  });
+  return {destroy:()=>ctx.clearRect(0,0,W,H)};
+}
+
+function drawLine(canvas,hist){
+  const W=canvas.offsetWidth||280,H=120;
+  canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const pad=14;
+  const dark=document.documentElement.dataset.theme==='dark';
+  const gridColor=dark?'#3f3f46':'#e4e4e7';
+  const maxV=Math.max(...hist.map(h=>Math.max(h.ps,h.cs)),1);
+  ctx.clearRect(0,0,W,H);
+  const pts=(data,color)=>{
+    ctx.beginPath();
+    data.forEach((v,i)=>{
+      const x=pad+(W-pad*2)*i/(data.length-1);
+      const y=H-pad-(H-pad*2)*v/maxV;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
+  };
+  pts(hist.map(h=>h.ps),'#059669');
+  pts(hist.map(h=>h.cs),'#e11d48');
+  return {destroy:()=>ctx.clearRect(0,0,W,H)};
+}
+
+// ─── MATRIX ───────────────────────────────────────────────────────
+function renderMatrix(){
+  if(document.getElementById('tab-matrix').style.display==='none')return;
+  const wrap=document.getElementById('matrixWrap');
+  [...wrap.querySelectorAll('.matrix-dot,.matrix-dot-label')].forEach(e=>e.remove());
+  const all=[...sc().cards.pro.map(c=>({...c,side:'pro'})),...sc().cards.con.map(c=>({...c,side:'con'}))];
+  const maxW=Math.max(...all.map(c=>c.weight),1);
+  all.forEach(c=>{
+    const x=(c.conf/100)*88+4;
+    const y=100-(c.weight/maxW)*80-4;
+    const dot=document.createElement('div');
+    dot.className='matrix-dot';
+    dot.style.left=x+'%';dot.style.top=y+'%';
+    dot.style.background=c.side==='pro'?'#059669':'#e11d48';
+    dot.style.width=dot.style.height=(8+c.weight*1.5)+'px';
+    dot.title=`${c.text} (w:${c.weight}, conf:${c.conf}%)`;
+    wrap.appendChild(dot);
+    const lbl=document.createElement('div');
+    lbl.className='matrix-dot-label';
+    lbl.style.left=x+'%';lbl.style.top=(y+3)+'%';
+    lbl.textContent=c.text.slice(0,12)+(c.text.length>12?'…':'');
+    wrap.appendChild(lbl);
+  });
+}
+
+// ─── UNDO ──────────────────────────────────────────────────────────
+function showUndo(msg){
+  clearTimeout(undoTimer);
+  const t=document.getElementById('undoToast');
+  document.getElementById('undoMsg').textContent=msg;
+  t.style.display='flex';
+  undoTimer=setTimeout(()=>{hideUndo();lastDeleted=null;},5000);
+}
+function hideUndo(){document.getElementById('undoToast').style.display='none';}
+
+// ─── DARK MODE ────────────────────────────────────────────────────
+function toggleDark(){
+  darkMode=!darkMode;
+  document.documentElement.dataset.theme=darkMode?'dark':'';
+  localStorage.setItem('pcDark',darkMode);
+  renderCharts(true);
+}
+
+// ─── EXPORT / IMPORT ──────────────────────────────────────────────
+function showExport(){
+  const s=sc();
+  const pe=effectiveScore('pro'),ce=effectiveScore('con');
+  let txt=`📋 Pros & Cons: ${s.topic||'ไม่ระบุหัวข้อ'}\n${'─'.repeat(44)}\n\n`;
+  txt+=`✅ PROS (score: ${pe.toFixed(1)})\n`;
+  s.cards.pro.length?s.cards.pro.forEach(c=>{txt+=`  • ${c.text} [×${c.weight} | ${c.conf}%]${c.note?' — '+c.note:''}\n`}):txt+='  (ว่าง)\n';
+  txt+=`\n❌ CONS (score: ${ce.toFixed(1)})\n`;
+  s.cards.con.length?s.cards.con.forEach(c=>{txt+=`  • ${c.text} [×${c.weight} | ${c.conf}%]${c.note?' — '+c.note:''}\n`}):txt+='  (ว่าง)\n';
+  txt+=`\n${'─'.repeat(44)}\n`;
+  if(pe>ce)txt+=`สรุป: Pros ชนะ (${pe.toFixed(1)} vs ${ce.toFixed(1)})`;
+  else if(ce>pe)txt+=`สรุป: Cons ชนะ (${ce.toFixed(1)} vs ${pe.toFixed(1)})`;
+  else txt+=`สรุป: เสมอกัน (${pe.toFixed(1)})`;
+  document.getElementById('exportPre').textContent=txt;
+  document.getElementById('exportModal').style.display='flex';
+}
+function closeModal(id){document.getElementById(id).style.display='none';}
+function copyExport(){
+  navigator.clipboard.writeText(document.getElementById('exportPre').textContent)
+    .then(()=>{const b=document.querySelector('.btn-solid');b.textContent='✓ คัดลอกแล้ว';setTimeout(()=>b.textContent='คัดลอก Text',1500);});
+}
+function downloadJSON(){
+  const data=JSON.stringify({scenarios,meta:{exported:new Date().toISOString()}},null,2);
+  const a=document.createElement('a');
+  a.href='URL.createObjectURL(new Blob([data],{type:"application/json"}))';
+  // use proper blob
+  const blob=new Blob([data],{type:'application/json'});
+  a.href=URL.createObjectURL(blob);
+  a.download='pros-cons-'+(sc().topic||'board').replace(/\s+/g,'-')+'.json';
+  a.click();
+}
+function importJSON(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(data.scenarios){scenarios=data.scenarios;activeScenario=0;scoreHistory=[];renderScenarioTabs();renderAll();alert('Import สำเร็จ!');}
+      else alert('ไฟล์ JSON ไม่ถูกต้อง');
+    }catch{alert('ไม่สามารถอ่านไฟล์ได้');}
+  };
+  r.readAsText(file);
+  e.target.value='';
+}
+
+// ─── PERSIST ──────────────────────────────────────────────────────
+function saveState(){
+  try{localStorage.setItem('pcpro2',JSON.stringify({scenarios,activeScenario,idCounter}));}catch{}
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem('pcpro2');
+    if(raw){const d=JSON.parse(raw);scenarios=d.scenarios||scenarios;activeScenario=d.activeScenario||0;idCounter=d.idCounter||0;}
+    const dark=localStorage.getItem('pcDark');
+    if(dark==='true'){darkMode=true;document.documentElement.dataset.theme='dark';}
+  }catch{}
+}
+
+// ─── UTIL ──────────────────────────────────────────────────────────
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+</script>
+</body>
+</html>
